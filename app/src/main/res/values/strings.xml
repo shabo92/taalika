@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Taalika</string>
+    <string name="taal">Taal</string>
+    <string name="tempo">Tempo (matras per minute)</string>
+    <string name="tap">Tap tempo</string>
+    <string name="pitch">Pitch (Sa)</string>
+    <string name="tanpura">Tanpura</string>
+    <string name="first_string">First string</string>
+    <string name="mix">Mix</string>
+    <string name="tabla_volume">Tabla volume</string>
+    <string name="tanpura_volume">Tanpura volume</string>
+    <string name="play_tabla">▶  Tabla</string>
+    <string name="stop_tabla">■  Tabla</string>
+    <string name="play_tanpura">▶  Tanpura</string>
+    <string name="stop_tanpura">■  Tanpura</string>
+    <string name="preparing">Tuning instruments…</string>
+    <string name="laya_fmt">%1$s laya</string>
+    <string name="fine_fmt">Fine tune: %1$s cents</string>
+    <string name="speed_fmt">Pluck cycle: %1$s s</string>
+    <string name="position_fmt">Matra %1$d / %2$d   ·   Avartan %3$d</string>
+</resources>

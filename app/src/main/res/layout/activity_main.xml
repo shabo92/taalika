@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/app_name"
+                android:textColor="@color/accent"
+                android:textSize="26sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/status"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/muted"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <com.taalika.ui.BeatView
+            android:id="@+id/beats"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp" />
+
+        <TextView
+            android:id="@+id/position"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:gravity="center"
+            android:textColor="@color/muted"
+            android:textSize="14sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/tablaPlay"
+                style="@style/BigButton"
+                android:layout_marginEnd="6dp" />
+
+            <Button
+                android:id="@+id/tanpuraPlay"
+                style="@style/BigButton"
+                android:layout_marginStart="6dp" />
+        </LinearLayout>
+
+        <!-- Taal -->
+        <TextView style="@style/Section" android:text="@string/taal" />
+        <Spinner
+            android:id="@+id/taalSpinner"
+            android:layout_width="match_parent"
+            android:layout_height="48dp" />
+
+        <!-- Tempo -->
+        <TextView style="@style/Section" android:text="@string/tempo" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <Button android:id="@+id/minus5" style="@style/StepButton" android:text="−5" />
+            <Button android:id="@+id/minus1" style="@style/StepButton" android:text="−1" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/bpm"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/text"
+                    android:textSize="40sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/laya"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/muted"
+                    android:textSize="13sp" />
+            </LinearLayout>
+
+            <Button android:id="@+id/plus1" style="@style/StepButton" android:text="+1" />
+            <Button android:id="@+id/plus5" style="@style/StepButton" android:text="+5" />
+        </LinearLayout>
+
+        <SeekBar
+            android:id="@+id/tempoSeek"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:max="1000" />
+
+        <Button
+            android:id="@+id/tap"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:text="@string/tap" />
+
+        <!-- Pitch -->
+        <TextView style="@style/Section" android:text="@string/pitch" />
+        <Spinner
+            android:id="@+id/keySpinner"
+            android:layout_width="match_parent"
+            android:layout_height="48dp" />
+        <TextView
+            android:id="@+id/fineLabel"
+            style="@style/Label" />
+        <SeekBar
+            android:id="@+id/fineSeek"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:max="100" />
+
+        <!-- Tanpura -->
+        <TextView style="@style/Section" android:text="@string/tanpura" />
+        <TextView style="@style/Label" android:text="@string/first_string" />
+        <Spinner
+            android:id="@+id/tuningSpinner"
+            android:layout_width="match_parent"
+            android:layout_height="48dp" />
+        <TextView
+            android:id="@+id/speedLabel"
+            style="@style/Label" />
+        <SeekBar
+            android:id="@+id/speedSeek"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:max="80" />
+
+        <!-- Mix -->
+        <TextView style="@style/Section" android:text="@string/mix" />
+        <TextView style="@style/Label" android:text="@string/tabla_volume" />
+        <SeekBar
+            android:id="@+id/tablaVol"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:max="100" />
+        <TextView style="@style/Label" android:text="@string/tanpura_volume" />
+        <SeekBar
+            android:id="@+id/tanpuraVol"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:max="100" />
+    </LinearLayout>
+</ScrollView>
