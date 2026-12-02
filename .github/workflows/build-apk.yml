@@ -14,6 +14,15 @@ jobs:
           distribution: temurin
           java-version: 17
           cache: gradle
+      - name: Restore signing key
+        env:
+          TAALIKA_KEYSTORE: ${{ secrets.TAALIKA_KEYSTORE }}
+        run: |
+          if [ -n "$TAALIKA_KEYSTORE" ]; then
+            echo "$TAALIKA_KEYSTORE" | base64 -d > app/release.jks
+          else
+            echo "::warning::TAALIKA_KEYSTORE secret not set - APK is signed with a throwaway key and cannot update an installed copy"
+          fi
       - name: Build release APK  # Android SDK is preinstalled on GitHub's Ubuntu runners
         run: ./gradlew --no-daemon assembleRelease || ./gradlew --no-daemon assembleRelease  # retry once on registry hiccups
       - uses: actions/upload-artifact@v4

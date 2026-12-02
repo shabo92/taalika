@@ -15,12 +15,27 @@ android {
         versionName = "1.0"
     }
 
+    // The release key comes from the TAALIKA_KEYSTORE GitHub secret (decoded by the
+    // workflow to app/release.jks). The keystore file itself is the secret, so the store
+    // password can live here. Every build signed with it can update the installed app.
+    val releaseKeystore = file("release.jks")
+    signingConfigs {
+        if (releaseKeystore.exists()) {
+            create("release") {
+                storeFile = releaseKeystore
+                storePassword = "taalika-store"
+                keyAlias = "taalika"
+                keyPassword = "taalika-store"
+            }
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
-            // Signed with the debug key so the release APK installs directly; use your own key for Play Store.
-            signingConfig = signingConfigs.getByName("debug")
+            // Without the secret (e.g. a fork) fall back to the debug key so the build still works.
+            signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
         }
     }
     compileOptions {
