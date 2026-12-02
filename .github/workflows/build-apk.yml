@@ -13,8 +13,9 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
+          cache: gradle
       - name: Build release APK  # Android SDK is preinstalled on GitHub's Ubuntu runners
-        run: ./gradlew --no-daemon assembleRelease
+        run: ./gradlew --no-daemon assembleRelease || ./gradlew --no-daemon assembleRelease  # retry once on registry hiccups
       - uses: actions/upload-artifact@v4
         with:
           name: Taalika-apk
