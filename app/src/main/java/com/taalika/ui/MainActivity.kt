@@ -258,14 +258,16 @@ class MainActivity : Activity() {
     private val ticker = object : Runnable {
         override fun run() {
             status.text = if (engine.isReady) "" else getString(R.string.preparing)
-            val m = engine.currentMatra
+            // Show the matra that is audible now, not the one the engine just computed.
+            val heard = audio.playbackFrame()
+            val (m, cycle) = if (heard >= 0) engine.beatAt(heard) else engine.currentMatra to engine.cycleCount
             beats.current = m
             val t = beats.taal
-            position.text = if (engine.tablaPlaying && m >= 0 && t != null)
-                getString(R.string.position_fmt, m + 1, t.beats, engine.cycleCount + 1)
+            position.text = if (m >= 0 && t != null && m < t.beats)
+                getString(R.string.position_fmt, m + 1, t.beats, cycle + 1)
             else ""
             refreshButtons()
-            handler.postDelayed(this, 25)
+            handler.postDelayed(this, 16)
         }
     }
 

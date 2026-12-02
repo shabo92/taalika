@@ -6,8 +6,11 @@ of 15 taals, and a four-string tanpura, both tunable to any Sa.
 All sounds are **synthesised on the device** (no recorded samples), so the app is tiny
 and every key and fine-tuning setting is exact:
 
-* **Tabla** – modal synthesis of the dayan's near-harmonic modes (Na/Ta, Tin, Tun, Te, Ra)
-  and the gliding bayan (Ge, Ke). Bols such as Dha, Dhin, TiRaKiTa are built from these.
+* **Tabla** – modal synthesis of the dayan's clustered near-harmonic modes (Na/Ta, Tin,
+  Tun, Te, Ra) and the pitch-bending bayan (Ge, Ke): finger contact time sets brightness,
+  a two-stage decay gives the percussive attack, and closed strokes choke the previous ring
+  the way a hand does. Each stroke has several takes at two dynamics so repeats never sound
+  identical, and the drums sit left/right in a small room reverb.
 * **Tanpura** – additive synthesis with a moving band of harmonics that imitates the
   jawari's shimmering buzz; the two middle Sa strings are 3 cents apart for natural beating.
 
@@ -23,7 +26,8 @@ and every key and fine-tuning setting is exact:
 | Mix | Independent tabla & tanpura start/stop and volumes; settings are remembered |
 
 Sample-accurate timing: the sequencer counts audio samples, not timers, so tempo stays
-exact even at 700+ bpm.
+exact even at 700+ bpm. The beat display uses the audio hardware's playback timestamp,
+so the highlighted matra matches what you hear rather than running ahead of it.
 
 ## Building
 
